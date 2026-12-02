@@ -1,0 +1,13 @@
+# Render Blueprint — Cacing IO online server
+# Deploy: push this repo to GitHub, then in Render Dashboard -> New -> Blueprint
+# and pick the repo. Render reads this file and creates the web service.
+# (Free plan: the service sleeps after ~15 min idle; the first join after a
+# sleep takes ~30-60s while it wakes up. That is normal on the free plan.)
+services:
+  - type: web
+    name: cacing-io-server
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
